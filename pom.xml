@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.0</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>za.co.entelect</groupId>
+	<artifactId>java-devcamp-fulfilment-service</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+
+	<name>java-devcamp-fulfilment-service</name>
+	<description>Fulfilment Service for the Java DevCamp Product Shop</description>
+
+	<properties>
+		<java.version>17</java.version>
+		<openapi-generator.version>7.23.0</openapi-generator.version>
+		<cxf.version>4.2.2</cxf.version>
+	</properties>
+
+	<dependencies>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-amqp</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webservices</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.glassfish.jaxb</groupId>
+			<artifactId>jaxb-runtime</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>jakarta.xml.ws</groupId>
+			<artifactId>jakarta.xml.ws-api</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>jakarta.jws</groupId>
+			<artifactId>jakarta.jws-api</artifactId>
+			<version>3.0.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Test dependencies -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-amqp-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+
+			<!-- Spring Boot -->
+
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+
+			<!-- Lombok annotation processing -->
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+
+				<executions>
+
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+
+						<goals>
+							<goal>compile</goal>
+						</goals>
+
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+
+				</executions>
+			</plugin>
+
+			<!-- DHA OpenAPI Client Generation -->
+
+			<plugin>
+				<groupId>org.openapitools</groupId>
+				<artifactId>openapi-generator-maven-plugin</artifactId>
+				<version>${openapi-generator.version}</version>
+
+				<executions>
+
+					<execution>
+						<id>generate-dha-client</id>
+
+						<goals>
+							<goal>generate</goal>
+						</goals>
+
+						<configuration>
+
+							<inputSpec>
+								${project.basedir}/src/main/resources/openapi/dha.yaml
+							</inputSpec>
+
+							<generatorName>java</generatorName>
+
+							<library>restclient</library>
+
+							<output>
+								${project.build.directory}/generated-sources/openapi/dha
+							</output>
+
+							<apiPackage>
+								za.co.entelect.java_devcamp_fulfilment_service.generated.dha.api
+							</apiPackage>
+
+							<modelPackage>
+								za.co.entelect.java_devcamp_fulfilment_service.generated.dha.model
+							</modelPackage>
+
+							<invokerPackage>
+								za.co.entelect.java_devcamp_fulfilment_service.generated.dha.client
+							</invokerPackage>
+
+							<generateApiTests>false</generateApiTests>
+							<generateModelTests>false</generateModelTests>
+
+							<generateApiDocumentation>false</generateApiDocumentation>
+							<generateModelDocumentation>false</generateModelDocumentation>
+
+							<addCompileSourceRoot>true</addCompileSourceRoot>
+
+							<configOptions>
+
+								<sourceFolder>src/main/java</sourceFolder>
+
+								<dateLibrary>java8</dateLibrary>
+
+								<useJakartaEe>true</useJakartaEe>
+
+								<useSpringBoot4>true</useSpringBoot4>
+
+								<useJackson3>true</useJackson3>
+
+								<openApiNullable>false</openApiNullable>
+
+								<hideGenerationTimestamp>true</hideGenerationTimestamp>
+
+							</configOptions>
+
+						</configuration>
+
+					</execution>
+
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.cxf</groupId>
+				<artifactId>cxf-codegen-plugin</artifactId>
+				<version>${cxf.version}</version>
+
+				<executions>
+					<execution>
+						<id>generate-credit-check-client</id>
+						<phase>generate-sources</phase>
+
+						<configuration>
+							<sourceRoot>
+								${project.build.directory}/generated-sources/cxf
+							</sourceRoot>
+
+							<wsdlOptions>
+								<wsdlOption>
+									<wsdl>
+										${project.basedir}/src/main/resources/wsdl/creditcheck.wsdl
+									</wsdl>
+
+									<extraargs>
+										<extraarg>-p</extraarg>
+										<extraarg>
+											entelect:devcamp:creditcheckservice=za.co.entelect.java_devcamp_fulfilment_service.generated.creditcheck
+										</extraarg>
+										<extraarg>-validate</extraarg>
+										<extraarg>-suppress-generated-date</extraarg>
+									</extraargs>
+								</wsdlOption>
+							</wsdlOptions>
+						</configuration>
+
+						<goals>
+							<goal>wsdl2java</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+		</plugins>
+	</build>
+
+</project>
