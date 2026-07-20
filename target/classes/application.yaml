@@ -1,0 +1,35 @@
+server:
+  port: 8086
+auth:
+  service:
+    url: http://localhost:8080
+    username: admin@entelect.co.za
+    password: password
+kyc:
+  service:
+    url: http://localhost:8081
+
+dha:
+  service:
+    url: http://localhost:8082
+
+credit:
+  service:
+    url: http://localhost:8083/CreditCheck
+
+spring:
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: user
+    password: password
+
+    listener:
+      simple:
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 2000
+          multiplier: 2
+          max-interval: 10000
+        default-requeue-rejected: false

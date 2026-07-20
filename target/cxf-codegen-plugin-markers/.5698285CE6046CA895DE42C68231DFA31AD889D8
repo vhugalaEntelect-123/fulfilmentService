@@ -1,0 +1,1 @@
+[-p, entelect:devcamp:creditcheckservice=za.co.entelect.java_devcamp_fulfilment_service.generated.creditcheck, -validate, -suppress-generated-date, file:/C:/DATA/workspace/back-end-devcamp-stack/java-devcamp-fulfilment-service/src/main/resources/wsdl/creditcheck.wsdl]

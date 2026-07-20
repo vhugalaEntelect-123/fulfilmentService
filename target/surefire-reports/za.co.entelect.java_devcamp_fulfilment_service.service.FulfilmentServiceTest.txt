@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: za.co.entelect.java_devcamp_fulfilment_service.service.FulfilmentServiceTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.059 s -- in za.co.entelect.java_devcamp_fulfilment_service.service.FulfilmentServiceTest

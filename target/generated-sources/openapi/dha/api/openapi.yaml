@@ -1,0 +1,226 @@
+openapi: 3.0.0
+info:
+  license:
+    name: MIT
+  title: Department of Home Affairs Checks
+  version: 1.0.0
+servers:
+- url: http://localhost:8082
+security:
+- bearerAuth: []
+paths:
+  /status/marital/{idNumber}:
+    get:
+      operationId: getMaritalStatusById
+      parameters:
+      - description: The national id number of the citizen whose status we want to
+          determine
+        explode: false
+        in: path
+        name: idNumber
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MaritalStatusResponse"
+          description: Expected response to a valid request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedError"
+          description: User is not authorized to access this resource
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: unexpected error
+      summary: Determine the Marital Status of a citizen given that citizens ID Number
+      tags:
+      - dha
+      x-accepts:
+      - application/json
+  /status/duplicateId/{idNumber}:
+    get:
+      operationId: getDuplicateIdDocumentStatusById
+      parameters:
+      - description: The national id number of the citizen whose status we want to
+          determine
+        explode: false
+        in: path
+        name: idNumber
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DuplicateIDDocumentCheck"
+          description: Expected response to a valid request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedError"
+          description: User is not authorized to access this resource
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: unexpected error
+      summary: Determine if the citizen has a duplicate ID document issued
+      tags:
+      - dha
+      x-accepts:
+      - application/json
+  /status/living/{idNumber}:
+    get:
+      operationId: getLivingStatusById
+      parameters:
+      - description: The national id number of the citizen whose status we want to
+          determine
+        explode: false
+        in: path
+        name: idNumber
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LivingStatus"
+          description: Expected response to a valid request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedError"
+          description: User is not authorized to access this resource
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: unexpected error
+      summary: Determine if the citizen is alive or deceased
+      tags:
+      - dha
+      x-accepts:
+      - application/json
+components:
+  schemas:
+    MaritalStatusResponse:
+      example:
+        currentStatus:
+          status: Single
+          effectiveFrom: 2000-01-23
+          effectiveTo: 2000-01-23
+        previousStatus:
+        - status: Single
+          effectiveFrom: 2000-01-23
+          effectiveTo: 2000-01-23
+        - status: Single
+          effectiveFrom: 2000-01-23
+          effectiveTo: 2000-01-23
+      properties:
+        currentStatus:
+          $ref: "#/components/schemas/MaritalStatus"
+        previousStatus:
+          items:
+            $ref: "#/components/schemas/MaritalStatus"
+          type: array
+      required:
+      - currentStatus
+      - previousStatus
+      type: object
+    Error:
+      example:
+        code: 0
+        message: message
+      properties:
+        code:
+          format: int32
+          type: integer
+        message:
+          type: string
+      required:
+      - code
+      - message
+      type: object
+    UnauthorizedError:
+      description: Access token is missing or invalid
+      type: object
+    MaritalStatus:
+      example:
+        status: Single
+        effectiveFrom: 2000-01-23
+        effectiveTo: 2000-01-23
+      properties:
+        status:
+          $ref: "#/components/schemas/MaritalStatusEnum"
+        effectiveFrom:
+          format: date
+          type: string
+        effectiveTo:
+          format: date
+          type: string
+      required:
+      - effectiveFrom
+      - effectiveTo
+      - status
+      type: object
+    MaritalStatusEnum:
+      enum:
+      - Single
+      - Widowed
+      - Divorced
+      - Married
+      type: string
+    DuplicateIDDocumentCheck:
+      example:
+        hasDuplicateId: true
+        duplicateIdIssueDate: 2000-01-23
+      properties:
+        hasDuplicateId:
+          type: boolean
+        duplicateIdIssueDate:
+          format: date
+          type: string
+      required:
+      - hasDuplicateId
+      type: object
+    LivingStatus:
+      example:
+        livingStatus: Alive
+        deceasedDate: 2000-01-23
+      properties:
+        livingStatus:
+          enum:
+          - Alive
+          - Deceased
+          type: string
+        deceasedDate:
+          format: date
+          type: string
+      required:
+      - livingStatus
+      type: object
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+
